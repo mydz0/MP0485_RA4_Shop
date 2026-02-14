@@ -1,46 +1,54 @@
 package model;
 
-import java.util.Arrays;
+import java.util.ArrayList;
+import main.Amount;
 
 public class Sale {
-	String client;
-	Product[] products;
-	double amount;
 
-	public Sale(String client, Product[] products, double amount) {
-		super();
-		this.client = client;
-		this.products = products;
-		this.amount = amount;
-	}
+    Cliente client;
+    ArrayList<Product> products;
+    Amount amount;//change to Amount class
 
-	public String getClient() {
-		return client;
-	}
+    public Sale(Cliente client, ArrayList<Product> products, Amount amount) {
+        this.client = client;
+        this.products = products;
+        this.amount = amount;
+    }
 
-	public void setClient(String client) {
-		this.client = client;
-	}
+    public Cliente getClient() {
+        return client;
+    }
 
-	public Product[] getProducts() {
-		return products;
-	}
+    public void setClient(Cliente client) {
+        this.client = client;
+    }
 
-	public void setProducts(Product[] products) {
-		this.products = products;
-	}
+    
+    public ArrayList<Product> getProducts() {
+        return products;
+    }
 
-	public double getAmount() {
-		return amount;
-	}
+    public void setProducts(ArrayList<Product> products) {
+        this.products = products;
+    }
 
-	public void setAmount(double amount) {
-		this.amount = amount;
-	}
+    public Amount getAmount() {
+        return amount;
+    }
 
-	@Override
-	public String toString() {
-		return "Sale [client=" + client + ", products=" + Arrays.toString(products) + ", amount=" + amount + "]";
-	}
+    public void setAmount(Amount amount) {
+        this.amount = amount;
+    }
+
+    @Override
+    public String toString() {
+        String info = " ";
+        for (Product product : products) {
+            if (product != null) {
+                info += product.getName() + " ,";
+            }
+        }
+        return "\nSale \n Client= " + client.getName() + "|| Products=" + info + " || Amount=" + amount;
+    }
 
 }
